@@ -9,7 +9,7 @@ RUN <<EOF
 set -e
 apk update
 apk add --no-interactive \
-    libstdc++=14.2.0-r6
+    libstdc++=15.2.0-r5
 EOF
 
 
