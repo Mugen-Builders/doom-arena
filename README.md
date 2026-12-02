@@ -22,7 +22,7 @@ Install Cartesapp:
 ```shell
 python3 -m venv .venv
 . .venv/bin/activate
-pip3 install cartesapp[dev]@git+https://github.com/prototyp3-dev/cartesapp@v1.5.0
+pip3 install cartesapp[dev]@git+https://github.com/prototyp3-dev/cartesapp@v1.6.0
 pip3 install pytest-randomly
 ```
 
