@@ -52,9 +52,18 @@ jobs:
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v4
 
+      # python-cartesi requires pydantic<2, which does not support Python 3.14
+      # (ubuntu-latest's default): ABI encoding fails with KeyError on model fields.
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+
       - name: Install Cartesapp
         run: |
+          python3 --version
           pip3 install cartesapp[dev]@git+https://github.com/prototyp3-dev/cartesapp@v1.6.0
+          cartesapp --version
 
       - name: Build with Cartesapp
         run: |
